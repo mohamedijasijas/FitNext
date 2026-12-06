@@ -1,0 +1,176 @@
+{
+  "info": {
+    "name": "FitNext Module 09",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Member session substitution. Start session through Module 08; approve direct alternatives with Module 04. Set a target from the options response. Run individually."
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000/api/v1"
+    },
+    {
+      "key": "gym_id",
+      "value": "1"
+    },
+    {
+      "key": "session_id",
+      "value": "1"
+    },
+    {
+      "key": "exercise_position",
+      "value": "1"
+    },
+    {
+      "key": "alternative_id",
+      "value": "2"
+    },
+    {
+      "key": "session_revision",
+      "value": "1"
+    },
+    {
+      "key": "media_id",
+      "value": "1"
+    },
+    {
+      "key": "member_token",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "List alternatives",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{member_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "url": "{{base_url}}/gyms/{{gym_id}}/my-sessions/{{session_id}}/exercises/{{exercise_position}}/alternatives"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code === 200) { const r = pm.response.json(); const rev = r.meta ? r.meta.session_revision : r.data.revision; if (rev) pm.collectionVariables.set(\"session_revision\", rev); }"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Select alternative",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{member_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "url": "{{base_url}}/gyms/{{gym_id}}/my-sessions/{{session_id}}/exercises/{{exercise_position}}/alternative",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"revision\": {{session_revision}},\n  \"alternative_id\": {{alternative_id}},\n  \"reason\": \"equipment_busy\",\n  \"notes\": \"Machine occupied\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code === 200) { const r = pm.response.json(); const rev = r.meta ? r.meta.session_revision : r.data.revision; if (rev) pm.collectionVariables.set(\"session_revision\", rev); }"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Session detail and audit",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{member_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "url": "{{base_url}}/gyms/{{gym_id}}/my-sessions/{{session_id}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code === 200) { const r = pm.response.json(); const rev = r.meta ? r.meta.session_revision : r.data.revision; if (rev) pm.collectionVariables.set(\"session_revision\", rev); }"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Selected session media",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{member_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "url": "{{base_url}}/gyms/{{gym_id}}/my-sessions/{{session_id}}/media/{{media_id}}/content"
+      }
+    }
+  ]
+}

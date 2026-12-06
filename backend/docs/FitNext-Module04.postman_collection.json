@@ -1,0 +1,304 @@
+{
+  "info": {
+    "name": "FitNext Module 04 - Media and Alternatives",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Manual requests. Set a staff token, gym and entity IDs. member_id is a gym membership ID. Select a local image/video for upload. Do not run all requests automatically: this collection includes deletions/restrictions."
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "type": "string",
+        "value": "{{token}}"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000/api/v1"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "gym_id",
+      "value": "1"
+    },
+    {
+      "key": "exercise_id",
+      "value": ""
+    },
+    {
+      "key": "equipment_id",
+      "value": ""
+    },
+    {
+      "key": "media_id",
+      "value": ""
+    },
+    {
+      "key": "alternative_id",
+      "value": ""
+    },
+    {
+      "key": "member_id",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "List exercises media",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/gyms/{{gym_id}}/exercises/{{exercise_id}}/media"
+      }
+    },
+    {
+      "name": "Upload exercises media - select file",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/gyms/{{gym_id}}/exercises/{{exercise_id}}/media",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": []
+            },
+            {
+              "key": "label",
+              "type": "text",
+              "value": "Trainer demonstration"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "List equipment media",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/gyms/{{gym_id}}/equipment/{{equipment_id}}/media"
+      }
+    },
+    {
+      "name": "Upload equipment media - select file",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/gyms/{{gym_id}}/equipment/{{equipment_id}}/media",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": []
+            },
+            {
+              "key": "label",
+              "type": "text",
+              "value": "Trainer demonstration"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Read authenticated media bytes",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/gyms/{{gym_id}}/media/{{media_id}}/content"
+      }
+    },
+    {
+      "name": "Set primary media",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/gyms/{{gym_id}}/media/{{media_id}}/primary",
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Delete media",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/gyms/{{gym_id}}/media/{{media_id}}"
+      }
+    },
+    {
+      "name": "Approve alternative",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/gyms/{{gym_id}}/exercises/{{exercise_id}}/alternatives/{{alternative_id}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"priority\": 1,\n  \"notes\": \"Trainer-approved alternative\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "List shared alternatives",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/gyms/{{gym_id}}/exercises/{{exercise_id}}/alternatives"
+      }
+    },
+    {
+      "name": "List available member alternatives",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/gyms/{{gym_id}}/exercises/{{exercise_id}}/alternatives?available_only=1&member_id={{member_id}}"
+      }
+    },
+    {
+      "name": "Remove alternative",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/gyms/{{gym_id}}/exercises/{{exercise_id}}/alternatives/{{alternative_id}}"
+      }
+    },
+    {
+      "name": "List member restrictions",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/gyms/{{gym_id}}/members/{{member_id}}/exercise-restrictions"
+      }
+    },
+    {
+      "name": "Restrict target exercise for member",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/gyms/{{gym_id}}/members/{{member_id}}/exercise-restrictions/{{alternative_id}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"reason\": \"Trainer review required\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Remove member restriction",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/gyms/{{gym_id}}/members/{{member_id}}/exercise-restrictions/{{alternative_id}}"
+      }
+    }
+  ]
+}

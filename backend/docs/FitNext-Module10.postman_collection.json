@@ -1,0 +1,181 @@
+{
+  "info": {
+    "name": "FitNext Module 10",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Read-only progress reports. Select actual completed exercise ID; set gym-local date bounds before running."
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000/api/v1"
+    },
+    {
+      "key": "gym_id",
+      "value": "1"
+    },
+    {
+      "key": "member_id",
+      "value": "2"
+    },
+    {
+      "key": "exercise_id",
+      "value": "1"
+    },
+    {
+      "key": "from",
+      "value": "2026-10-01"
+    },
+    {
+      "key": "to",
+      "value": "2026-10-22"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "member_token",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Member summary",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{member_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "url": "{{base_url}}/gyms/{{gym_id}}/my-progress?from={{from}}&to={{to}}&page=1"
+      }
+    },
+    {
+      "name": "Member exercise list",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{member_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "url": "{{base_url}}/gyms/{{gym_id}}/my-progress/exercises?from={{from}}&to={{to}}&page=1"
+      }
+    },
+    {
+      "name": "Member exercise detail",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{member_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "url": "{{base_url}}/gyms/{{gym_id}}/my-progress/exercises/{{exercise_id}}?from={{from}}&to={{to}}&page=1"
+      }
+    },
+    {
+      "name": "Staff member summary",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "url": "{{base_url}}/gyms/{{gym_id}}/members/{{member_id}}/progress?from={{from}}&to={{to}}&page=1"
+      }
+    },
+    {
+      "name": "Staff exercise list",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "url": "{{base_url}}/gyms/{{gym_id}}/members/{{member_id}}/progress/exercises?from={{from}}&to={{to}}&page=1"
+      }
+    },
+    {
+      "name": "Staff exercise detail",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "url": "{{base_url}}/gyms/{{gym_id}}/members/{{member_id}}/progress/exercises/{{exercise_id}}?from={{from}}&to={{to}}&page=1"
+      }
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "info": {
+    "name": "FitNext Module 13",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Run preview first, then create individually. Set gym-local today/future bounds and actual active version/member IDs. Create writes dates; duplicates/conflicts return409."
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000/api/v1"
+    },
+    {
+      "key": "gym_id",
+      "value": "1"
+    },
+    {
+      "key": "member_id",
+      "value": "2"
+    },
+    {
+      "key": "version_id",
+      "value": "1"
+    },
+    {
+      "key": "from",
+      "value": "2026-10-26"
+    },
+    {
+      "key": "to",
+      "value": "2026-11-01"
+    },
+    {
+      "key": "token",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Preview dates and conflicts",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "url": "{{base_url}}/gyms/{{gym_id}}/members/{{member_id}}/schedule-patterns/preview",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"from\": \"{{from}}\",\n  \"to\": \"{{to}}\",\n  \"version_id\": {{version_id}},\n  \"pattern\": [\n    {\n      \"weekday\": 1,\n      \"day_position\": 1\n    },\n    {\n      \"weekday\": 3,\n      \"day_position\": 1\n    },\n    {\n      \"weekday\": 5,\n      \"day_position\": 1\n    }\n  ],\n  \"notes\": \"Bring water\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Create all mapped dates",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "url": "{{base_url}}/gyms/{{gym_id}}/members/{{member_id}}/schedule-patterns",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"from\": \"{{from}}\",\n  \"to\": \"{{to}}\",\n  \"version_id\": {{version_id}},\n  \"pattern\": [\n    {\n      \"weekday\": 1,\n      \"day_position\": 1\n    },\n    {\n      \"weekday\": 3,\n      \"day_position\": 1\n    },\n    {\n      \"weekday\": 5,\n      \"day_position\": 1\n    }\n  ],\n  \"notes\": \"Bring water\"\n}"
+        }
+      }
+    }
+  ]
+}

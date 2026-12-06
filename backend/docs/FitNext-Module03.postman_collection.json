@@ -1,0 +1,392 @@
+{
+  "info": {
+    "name": "FitNext Module 03 - Equipment and Exercises",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Set an existing owner/admin token and gym ID; use returned equipment/exercise IDs. Execute requests individually. Includes archive/restore and link-removal actions; do not run the whole collection automatically."
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000/api/v1"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "gym_id",
+      "value": "1"
+    },
+    {
+      "key": "equipment_id",
+      "value": ""
+    },
+    {
+      "key": "exercise_id",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Exercise options",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/gyms/{{gym_id}}/exercise-options"
+      }
+    },
+    {
+      "name": "List equipment",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/gyms/{{gym_id}}/equipment?per_page=20"
+      }
+    },
+    {
+      "name": "Create equipment",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/gyms/{{gym_id}}/equipment",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Adjustable Bench\",\n  \"code\": \"BENCH-01\",\n  \"location\": \"Ground floor\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Read equipment",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/gyms/{{gym_id}}/equipment/{{equipment_id}}"
+      }
+    },
+    {
+      "name": "Edit equipment",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/gyms/{{gym_id}}/equipment/{{equipment_id}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"location\": \"First floor\",\n  \"description\": \"Updated equipment description\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Equipment status: maintenance",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/gyms/{{gym_id}}/equipment/{{equipment_id}}/status",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"maintenance\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Equipment status: archived",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/gyms/{{gym_id}}/equipment/{{equipment_id}}/status",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"archived\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Equipment status: available",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/gyms/{{gym_id}}/equipment/{{equipment_id}}/status",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"available\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "List exercises",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/gyms/{{gym_id}}/exercises?per_page=20"
+      }
+    },
+    {
+      "name": "Filter exercises",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/gyms/{{gym_id}}/exercises?muscle=chest&difficulty=beginner"
+      }
+    },
+    {
+      "name": "Equipment-free exercises",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/gyms/{{gym_id}}/exercises?bodyweight_only=1"
+      }
+    },
+    {
+      "name": "Create exercise",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/gyms/{{gym_id}}/exercises",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Incline Dumbbell Press\",\n  \"primary_muscle\": \"chest\",\n  \"secondary_muscles\": [\n    \"triceps\",\n    \"shoulders\"\n  ],\n  \"exercise_type\": \"strength\",\n  \"difficulty\": \"beginner\",\n  \"instructions\": \"Follow the trainer-approved demonstration and instructions.\",\n  \"coaching_cues\": [\n    \"Use controlled movement.\"\n  ],\n  \"equipment_ids\": [\n    \"{{equipment_id}}\"\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Read exercise",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/gyms/{{gym_id}}/exercises/{{exercise_id}}"
+      }
+    },
+    {
+      "name": "Edit exercise instructions",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/gyms/{{gym_id}}/exercises/{{exercise_id}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"instructions\": \"Revised trainer-approved instructions\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Clear equipment links",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/gyms/{{gym_id}}/exercises/{{exercise_id}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"equipment_ids\": []\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Exercise status: archived",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/gyms/{{gym_id}}/exercises/{{exercise_id}}/status",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"archived\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Exercise status: active",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/gyms/{{gym_id}}/exercises/{{exercise_id}}/status",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"active\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

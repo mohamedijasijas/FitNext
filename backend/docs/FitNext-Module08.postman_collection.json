@@ -1,0 +1,360 @@
+{
+  "info": {
+    "name": "FitNext Module 08",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Run individually with a member token and today training schedule. Complete and abandon are alternative terminal actions."
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000/api/v1"
+    },
+    {
+      "key": "gym_id",
+      "value": "1"
+    },
+    {
+      "key": "member_id",
+      "value": "2"
+    },
+    {
+      "key": "schedule_id",
+      "value": "1"
+    },
+    {
+      "key": "schedule_revision",
+      "value": "1"
+    },
+    {
+      "key": "session_id",
+      "value": "1"
+    },
+    {
+      "key": "session_revision",
+      "value": "1"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "member_token",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Start session",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{member_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "url": "{{base_url}}/gyms/{{gym_id}}/my-sessions",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"schedule_id\": {{schedule_id}},\n  \"schedule_revision\": {{schedule_revision}}\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code === 200) { const d = pm.response.json().data; if (d && d.id && d.revision) { pm.collectionVariables.set(\"session_id\", d.id); pm.collectionVariables.set(\"session_revision\", d.revision); } }"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Own history",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{member_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "url": "{{base_url}}/gyms/{{gym_id}}/my-sessions"
+      }
+    },
+    {
+      "name": "Session detail",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{member_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "url": "{{base_url}}/gyms/{{gym_id}}/my-sessions/{{session_id}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code === 200) { const d = pm.response.json().data; if (d && d.id && d.revision) { pm.collectionVariables.set(\"session_id\", d.id); pm.collectionVariables.set(\"session_revision\", d.revision); } }"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Record set",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{member_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "url": "{{base_url}}/gyms/{{gym_id}}/my-sessions/{{session_id}}/exercises/1/sets/1",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"revision\": {{session_revision}},\n  \"status\": \"completed\",\n  \"reps\": 10,\n  \"weight\": 7.5,\n  \"weight_unit\": \"kg\",\n  \"weight_mode\": \"per_hand\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code === 200) { const d = pm.response.json().data; if (d && d.id && d.revision) { pm.collectionVariables.set(\"session_id\", d.id); pm.collectionVariables.set(\"session_revision\", d.revision); } }"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Skip set",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{member_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "url": "{{base_url}}/gyms/{{gym_id}}/my-sessions/{{session_id}}/exercises/1/sets/1",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"revision\": {{session_revision}},\n  \"status\": \"skipped\",\n  \"notes\": \"Stop this set\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code === 200) { const d = pm.response.json().data; if (d && d.id && d.revision) { pm.collectionVariables.set(\"session_id\", d.id); pm.collectionVariables.set(\"session_revision\", d.revision); } }"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Complete session",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{member_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "url": "{{base_url}}/gyms/{{gym_id}}/my-sessions/{{session_id}}/complete",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"revision\": {{session_revision}},\n  \"notes\": \"Finished\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code === 200) { const d = pm.response.json().data; if (d && d.id && d.revision) { pm.collectionVariables.set(\"session_id\", d.id); pm.collectionVariables.set(\"session_revision\", d.revision); } }"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Abandon session",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{member_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "url": "{{base_url}}/gyms/{{gym_id}}/my-sessions/{{session_id}}/abandon",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"revision\": {{session_revision}},\n  \"notes\": \"Stopped today\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code === 200) { const d = pm.response.json().data; if (d && d.id && d.revision) { pm.collectionVariables.set(\"session_id\", d.id); pm.collectionVariables.set(\"session_revision\", d.revision); } }"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Staff member history",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "url": "{{base_url}}/gyms/{{gym_id}}/members/{{member_id}}/sessions"
+      }
+    },
+    {
+      "name": "Staff session detail",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "url": "{{base_url}}/gyms/{{gym_id}}/members/{{member_id}}/sessions/{{session_id}}"
+      }
+    }
+  ]
+}

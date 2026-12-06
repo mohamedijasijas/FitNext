@@ -1,0 +1,214 @@
+{
+  "info": {
+    "name": "FitNext Module 11",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Requires a completed/abandoned member session. Run individually. Review is final and reply is member-visible."
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000/api/v1"
+    },
+    {
+      "key": "gym_id",
+      "value": "1"
+    },
+    {
+      "key": "member_id",
+      "value": "2"
+    },
+    {
+      "key": "session_id",
+      "value": "1"
+    },
+    {
+      "key": "feedback_revision",
+      "value": "0"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "member_token",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Read own feedback",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{member_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "url": "{{base_url}}/gyms/{{gym_id}}/my-sessions/{{session_id}}/feedback"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code === 200) { const d = pm.response.json().data; pm.collectionVariables.set(\"feedback_revision\", d && d.revision ? d.revision : 0); }"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Submit or update feedback",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{member_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "url": "{{base_url}}/gyms/{{gym_id}}/my-sessions/{{session_id}}/feedback",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"revision\": {{feedback_revision}},\n  \"difficulty\": \"about_right\",\n  \"effort\": 7,\n  \"needs_help\": false,\n  \"comment\": \"Good session\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code === 200) { const d = pm.response.json().data; pm.collectionVariables.set(\"feedback_revision\", d && d.revision ? d.revision : 0); }"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Review queue",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "url": "{{base_url}}/gyms/{{gym_id}}/session-feedback?status=pending&page=1"
+      }
+    },
+    {
+      "name": "Staff feedback detail",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "url": "{{base_url}}/gyms/{{gym_id}}/members/{{member_id}}/sessions/{{session_id}}/feedback"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code === 200) { const d = pm.response.json().data; pm.collectionVariables.set(\"feedback_revision\", d && d.revision ? d.revision : 0); }"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Review and reply",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "url": "{{base_url}}/gyms/{{gym_id}}/members/{{member_id}}/sessions/{{session_id}}/feedback/review",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"revision\": {{feedback_revision}},\n  \"reply\": \"We will discuss this routine next session.\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code === 200) { const d = pm.response.json().data; pm.collectionVariables.set(\"feedback_revision\", d && d.revision ? d.revision : 0); }"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

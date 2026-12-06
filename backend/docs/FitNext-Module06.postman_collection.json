@@ -1,0 +1,544 @@
+{
+  "info": {
+    "name": "FitNext Module 06 - Personal Plans",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Execute individually. Staff token and member_token are separate. member_id is a gym membership ID. Set published template/exercise IDs. Successful responses capture plan_revision and select returned version_id, including a NEW draft after revise. First creation uses plan_revision=0; GET staff header returns 404 if none exists. Includes deactivation/discard operations."
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000/api/v1"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "member_token",
+      "value": ""
+    },
+    {
+      "key": "gym_id",
+      "value": "1"
+    },
+    {
+      "key": "member_id",
+      "value": ""
+    },
+    {
+      "key": "template_id",
+      "value": ""
+    },
+    {
+      "key": "exercise_id",
+      "value": ""
+    },
+    {
+      "key": "version_id",
+      "value": ""
+    },
+    {
+      "key": "plan_revision",
+      "value": "0"
+    },
+    {
+      "key": "media_id",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Read member plan header",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/gyms/{{gym_id}}/members/{{member_id}}/plan"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code >= 200 && pm.response.code < 300) {",
+              "  try {",
+              "    var body = pm.response.json();",
+              "    if (body.meta && body.meta.plan_revision !== undefined) pm.collectionVariables.set('plan_revision', String(body.meta.plan_revision));",
+              "    else if (body.data && typeof body.data.revision === 'number') pm.collectionVariables.set('plan_revision', String(body.data.revision));",
+              "    if (body.data && body.data.version_no !== undefined && body.data.id !== undefined) pm.collectionVariables.set('version_id', String(body.data.id));",
+              "  } catch (e) { }",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Create draft from template - revision 0 for first plan",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/gyms/{{gym_id}}/members/{{member_id}}/plan/versions",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"revision\": \"{{plan_revision}}\",\n  \"template_id\": \"{{template_id}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code >= 200 && pm.response.code < 300) {",
+              "  try {",
+              "    var body = pm.response.json();",
+              "    if (body.meta && body.meta.plan_revision !== undefined) pm.collectionVariables.set('plan_revision', String(body.meta.plan_revision));",
+              "    else if (body.data && typeof body.data.revision === 'number') pm.collectionVariables.set('plan_revision', String(body.data.revision));",
+              "    if (body.data && body.data.version_no !== undefined && body.data.id !== undefined) pm.collectionVariables.set('version_id', String(body.data.id));",
+              "  } catch (e) { }",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Read selected version",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/gyms/{{gym_id}}/members/{{member_id}}/plan/versions/{{version_id}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code >= 200 && pm.response.code < 300) {",
+              "  try {",
+              "    var body = pm.response.json();",
+              "    if (body.meta && body.meta.plan_revision !== undefined) pm.collectionVariables.set('plan_revision', String(body.meta.plan_revision));",
+              "    else if (body.data && typeof body.data.revision === 'number') pm.collectionVariables.set('plan_revision', String(body.data.revision));",
+              "    if (body.data && body.data.version_no !== undefined && body.data.id !== undefined) pm.collectionVariables.set('version_id', String(body.data.id));",
+              "  } catch (e) { }",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Replace full draft document",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/gyms/{{gym_id}}/members/{{member_id}}/plan/versions/{{version_id}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"revision\": \"{{plan_revision}}\",\n  \"name\": \"Personal Routine\",\n  \"description\": \"Member-facing instructions\",\n  \"goal\": \"General strength\",\n  \"difficulty\": \"beginner\",\n  \"days\": [\n    {\n      \"name\": \"Day 1\",\n      \"is_rest_day\": false,\n      \"exercises\": [\n        {\n          \"exercise_id\": \"{{exercise_id}}\",\n          \"sets\": [\n            {\n              \"target_type\": \"reps\",\n              \"reps_min\": 8,\n              \"reps_max\": 12,\n              \"weight\": 5,\n              \"weight_unit\": \"kg\",\n              \"weight_mode\": \"per_hand\",\n              \"rest_seconds\": 60\n            }\n          ]\n        }\n      ]\n    }\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code >= 200 && pm.response.code < 300) {",
+              "  try {",
+              "    var body = pm.response.json();",
+              "    if (body.meta && body.meta.plan_revision !== undefined) pm.collectionVariables.set('plan_revision', String(body.meta.plan_revision));",
+              "    else if (body.data && typeof body.data.revision === 'number') pm.collectionVariables.set('plan_revision', String(body.data.revision));",
+              "    if (body.data && body.data.version_no !== undefined && body.data.id !== undefined) pm.collectionVariables.set('version_id', String(body.data.id));",
+              "  } catch (e) { }",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Publish selected draft",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/gyms/{{gym_id}}/members/{{member_id}}/plan/versions/{{version_id}}/publish",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"revision\": \"{{plan_revision}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code >= 200 && pm.response.code < 300) {",
+              "  try {",
+              "    var body = pm.response.json();",
+              "    if (body.meta && body.meta.plan_revision !== undefined) pm.collectionVariables.set('plan_revision', String(body.meta.plan_revision));",
+              "    else if (body.data && typeof body.data.revision === 'number') pm.collectionVariables.set('plan_revision', String(body.data.revision));",
+              "    if (body.data && body.data.version_no !== undefined && body.data.id !== undefined) pm.collectionVariables.set('version_id', String(body.data.id));",
+              "  } catch (e) { }",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Activate selected published version",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/gyms/{{gym_id}}/members/{{member_id}}/plan/versions/{{version_id}}/activate",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"revision\": \"{{plan_revision}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code >= 200 && pm.response.code < 300) {",
+              "  try {",
+              "    var body = pm.response.json();",
+              "    if (body.meta && body.meta.plan_revision !== undefined) pm.collectionVariables.set('plan_revision', String(body.meta.plan_revision));",
+              "    else if (body.data && typeof body.data.revision === 'number') pm.collectionVariables.set('plan_revision', String(body.data.revision));",
+              "    if (body.data && body.data.version_no !== undefined && body.data.id !== undefined) pm.collectionVariables.set('version_id', String(body.data.id));",
+              "  } catch (e) { }",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Create revision draft - selects new returned version ID",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/gyms/{{gym_id}}/members/{{member_id}}/plan/versions/{{version_id}}/revise",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"revision\": \"{{plan_revision}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code >= 200 && pm.response.code < 300) {",
+              "  try {",
+              "    var body = pm.response.json();",
+              "    if (body.meta && body.meta.plan_revision !== undefined) pm.collectionVariables.set('plan_revision', String(body.meta.plan_revision));",
+              "    else if (body.data && typeof body.data.revision === 'number') pm.collectionVariables.set('plan_revision', String(body.data.revision));",
+              "    if (body.data && body.data.version_no !== undefined && body.data.id !== undefined) pm.collectionVariables.set('version_id', String(body.data.id));",
+              "  } catch (e) { }",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "List version summaries",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/gyms/{{gym_id}}/members/{{member_id}}/plan/versions"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code >= 200 && pm.response.code < 300) {",
+              "  try {",
+              "    var body = pm.response.json();",
+              "    if (body.meta && body.meta.plan_revision !== undefined) pm.collectionVariables.set('plan_revision', String(body.meta.plan_revision));",
+              "    else if (body.data && typeof body.data.revision === 'number') pm.collectionVariables.set('plan_revision', String(body.data.revision));",
+              "    if (body.data && body.data.version_no !== undefined && body.data.id !== undefined) pm.collectionVariables.set('version_id', String(body.data.id));",
+              "  } catch (e) { }",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Discard selected DRAFT only",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/gyms/{{gym_id}}/members/{{member_id}}/plan/versions/{{version_id}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"revision\": \"{{plan_revision}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code >= 200 && pm.response.code < 300) {",
+              "  try {",
+              "    var body = pm.response.json();",
+              "    if (body.meta && body.meta.plan_revision !== undefined) pm.collectionVariables.set('plan_revision', String(body.meta.plan_revision));",
+              "    else if (body.data && typeof body.data.revision === 'number') pm.collectionVariables.set('plan_revision', String(body.data.revision));",
+              "    if (body.data && body.data.version_no !== undefined && body.data.id !== undefined) pm.collectionVariables.set('version_id', String(body.data.id));",
+              "  } catch (e) { }",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Deactivate member plan",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/gyms/{{gym_id}}/members/{{member_id}}/plan/deactivate",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"revision\": \"{{plan_revision}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code >= 200 && pm.response.code < 300) {",
+              "  try {",
+              "    var body = pm.response.json();",
+              "    if (body.meta && body.meta.plan_revision !== undefined) pm.collectionVariables.set('plan_revision', String(body.meta.plan_revision));",
+              "    else if (body.data && typeof body.data.revision === 'number') pm.collectionVariables.set('plan_revision', String(body.data.revision));",
+              "    if (body.data && body.data.version_no !== undefined && body.data.id !== undefined) pm.collectionVariables.set('version_id', String(body.data.id));",
+              "  } catch (e) { }",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Member reads own active plan",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/gyms/{{gym_id}}/my-plan",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{member_token}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code >= 200 && pm.response.code < 300) {",
+              "  try {",
+              "    var body = pm.response.json();",
+              "    if (body.meta && body.meta.plan_revision !== undefined) pm.collectionVariables.set('plan_revision', String(body.meta.plan_revision));",
+              "    else if (body.data && typeof body.data.revision === 'number') pm.collectionVariables.set('plan_revision', String(body.data.revision));",
+              "    if (body.data && body.data.version_no !== undefined && body.data.id !== undefined) pm.collectionVariables.set('version_id', String(body.data.id));",
+              "  } catch (e) { }",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Member reads referenced media",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/gyms/{{gym_id}}/my-plan/media/{{media_id}}/content",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{member_token}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code >= 200 && pm.response.code < 300) {",
+              "  try {",
+              "    var body = pm.response.json();",
+              "    if (body.meta && body.meta.plan_revision !== undefined) pm.collectionVariables.set('plan_revision', String(body.meta.plan_revision));",
+              "    else if (body.data && typeof body.data.revision === 'number') pm.collectionVariables.set('plan_revision', String(body.data.revision));",
+              "    if (body.data && body.data.version_no !== undefined && body.data.id !== undefined) pm.collectionVariables.set('version_id', String(body.data.id));",
+              "  } catch (e) { }",
+              "}"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

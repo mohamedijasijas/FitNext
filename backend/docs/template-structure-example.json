@@ -1,0 +1,32 @@
+{
+  "revision": "{{revision}}",
+  "days": [
+    {
+      "name": "Day 1 - Chest",
+      "is_rest_day": false,
+      "notes": "Trainer-approved targets",
+      "exercises": [
+        {
+          "exercise_id": "{{exercise_id}}",
+          "sets": [
+            {
+              "set_type": "working",
+              "target_type": "reps",
+              "reps_min": 8,
+              "reps_max": 12,
+              "weight": 5,
+              "weight_unit": "kg",
+              "weight_mode": "per_hand",
+              "rest_seconds": 60
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Rest Day",
+      "is_rest_day": true,
+      "exercises": []
+    }
+  ]
+}

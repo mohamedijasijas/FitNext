@@ -1,0 +1,242 @@
+{
+  "info": {
+    "name": "FitNext Module 07",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Run individually. Set date to gym-local today/future; active version ID and tokens required. Cancel changes the selected schedule."
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000/api/v1"
+    },
+    {
+      "key": "gym_id",
+      "value": "1"
+    },
+    {
+      "key": "member_id",
+      "value": "2"
+    },
+    {
+      "key": "version_id",
+      "value": "1"
+    },
+    {
+      "key": "date",
+      "value": "2026-10-22"
+    },
+    {
+      "key": "schedule_revision",
+      "value": "1"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "member_token",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Schedule date",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "url": "{{base_url}}/gyms/{{gym_id}}/members/{{member_id}}/schedule/{{date}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"revision\": 0,\n  \"version_id\": {{version_id}},\n  \"day_position\": 1,\n  \"notes\": \"Bring water\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code === 200) { const r = pm.response.json(); pm.collectionVariables.set(\"schedule_revision\", r.data.revision); }"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Staff calendar",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "url": "{{base_url}}/gyms/{{gym_id}}/members/{{member_id}}/schedule?from={{date}}&to={{date}}"
+      }
+    },
+    {
+      "name": "Staff date",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "url": "{{base_url}}/gyms/{{gym_id}}/members/{{member_id}}/schedule/{{date}}"
+      }
+    },
+    {
+      "name": "Cancel date",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "url": "{{base_url}}/gyms/{{gym_id}}/members/{{member_id}}/schedule/{{date}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"revision\": {{schedule_revision}}\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code === 200) { const r = pm.response.json(); pm.collectionVariables.set(\"schedule_revision\", r.data.revision); }"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Today",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{member_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "url": "{{base_url}}/gyms/{{gym_id}}/my-workouts/today"
+      }
+    },
+    {
+      "name": "Member calendar",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{member_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "url": "{{base_url}}/gyms/{{gym_id}}/my-workouts/calendar?from={{date}}&to={{date}}"
+      }
+    },
+    {
+      "name": "Member date",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{member_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "url": "{{base_url}}/gyms/{{gym_id}}/my-workouts/{{date}}"
+      }
+    }
+  ]
+}

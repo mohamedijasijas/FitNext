@@ -1,0 +1,29 @@
+{
+  "revision": "{{plan_revision}}",
+  "name": "Personal Routine",
+  "description": "Member-facing instructions",
+  "goal": "General strength",
+  "difficulty": "beginner",
+  "days": [
+    {
+      "name": "Day 1",
+      "is_rest_day": false,
+      "exercises": [
+        {
+          "exercise_id": "{{exercise_id}}",
+          "sets": [
+            {
+              "target_type": "reps",
+              "reps_min": 8,
+              "reps_max": 12,
+              "weight": 5,
+              "weight_unit": "kg",
+              "weight_mode": "per_hand",
+              "rest_seconds": 60
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,253 @@
+{
+  "info": {
+    "name": "FitNext Module 05 - Workout Templates",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Execute requests manually. Set a staff token, gym ID and real exercise ID. Copy template_id and the LATEST revision from response data into collection variables after each write. Duplicate returns a NEW template ID; choose whether to switch variables to the copy. This collection includes archive actions."
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000/api/v1"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "gym_id",
+      "value": "1"
+    },
+    {
+      "key": "template_id",
+      "value": ""
+    },
+    {
+      "key": "revision",
+      "value": "1"
+    },
+    {
+      "key": "exercise_id",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "List visible templates",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/gyms/{{gym_id}}/workout-templates"
+      }
+    },
+    {
+      "name": "Create empty draft",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/gyms/{{gym_id}}/workout-templates",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Chest Routine\",\n  \"description\": \"Trainer-managed template\",\n  \"goal\": \"General strength\",\n  \"difficulty\": \"beginner\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Read full template",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/gyms/{{gym_id}}/workout-templates/{{template_id}}"
+      }
+    },
+    {
+      "name": "Edit draft header - use current revision",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/gyms/{{gym_id}}/workout-templates/{{template_id}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"revision\": \"{{revision}}\",\n  \"name\": \"Updated Chest Routine\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Replace complete draft structure",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/gyms/{{gym_id}}/workout-templates/{{template_id}}/structure",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"revision\": \"{{revision}}\",\n  \"days\": [\n    {\n      \"name\": \"Day 1 - Chest\",\n      \"is_rest_day\": false,\n      \"notes\": \"Trainer-approved targets\",\n      \"exercises\": [\n        {\n          \"exercise_id\": \"{{exercise_id}}\",\n          \"sets\": [\n            {\n              \"set_type\": \"working\",\n              \"target_type\": \"reps\",\n              \"reps_min\": 8,\n              \"reps_max\": 12,\n              \"weight\": 5,\n              \"weight_unit\": \"kg\",\n              \"weight_mode\": \"per_hand\",\n              \"rest_seconds\": 60\n            }\n          ]\n        }\n      ]\n    },\n    {\n      \"name\": \"Rest Day\",\n      \"is_rest_day\": true,\n      \"exercises\": []\n    }\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Publish template - use current revision",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/gyms/{{gym_id}}/workout-templates/{{template_id}}/publish",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"revision\": \"{{revision}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Duplicate into a new draft",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/gyms/{{gym_id}}/workout-templates/{{template_id}}/duplicate",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Chest Routine - Revision Draft\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Archive template - use current revision",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/gyms/{{gym_id}}/workout-templates/{{template_id}}/archive",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"revision\": \"{{revision}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Filter published templates",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/gyms/{{gym_id}}/workout-templates?status=published&per_page=20"
+      }
+    },
+    {
+      "name": "Filter archived templates",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/gyms/{{gym_id}}/workout-templates?status=archived&per_page=20"
+      }
+    }
+  ]
+}
